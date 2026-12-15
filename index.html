@@ -3,198 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edward Sotelo Jr — Apps</title>
-<meta name="description" content="Apps by Edward Sotelo Jr, including Match Made In Heaven, an astrological compatibility app for iPhone and iPad.">
-<meta name="theme-color" content="#050716">
-<meta property="og:title" content="Edward Sotelo Jr — Apps">
-<meta property="og:description" content="Match Made In Heaven: two birth charts, one score. For iPhone and iPad.">
-<style>
-  :root{
-    --deep-space:#050716; --midnight:#0b0e2b; --horizon:#16133d;
-    --nebula:#7b5cff; --aurora:#4dd8e6; --starlight:#f2c14e;
-    --text:#ffffff; --text-2:rgba(255,255,255,.68); --text-3:rgba(255,255,255,.42);
-    --card:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.10);
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; color:var(--text); background:var(--deep-space);
-    background-image:
-      radial-gradient(ellipse 90% 60% at 50% -10%, var(--horizon) 0%, transparent 60%),
-      linear-gradient(180deg, var(--midnight) 0%, var(--deep-space) 55%);
-    background-attachment:fixed;
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    overflow-x:hidden;
-  }
-
-  /* A light scatter of stars, drawn in CSS so the page has no image to load. */
-  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.75}
-  .stars::before,.stars::after{
-    content:"";position:absolute;inset:0;background-repeat:repeat;
-  }
-  .stars::before{
-    background-image:
-      radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 67% 9%, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 84% 32%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 31% 44%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 52% 71%, #fff 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 8% 83%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 91% 77%, #fff 50%, transparent 51%),
-      radial-gradient(1px 1px at 43% 92%, #fff 50%, transparent 51%);
-    background-size:420px 420px;
-  }
-  .stars::after{
-    background-image:
-      radial-gradient(1px 1px at 22% 62%, rgba(255,255,255,.7) 50%, transparent 51%),
-      radial-gradient(1px 1px at 76% 54%, rgba(255,255,255,.7) 50%, transparent 51%),
-      radial-gradient(1px 1px at 58% 26%, rgba(242,193,78,.9) 50%, transparent 51%),
-      radial-gradient(1px 1px at 4% 38%, rgba(77,216,230,.9) 50%, transparent 51%);
-    background-size:300px 300px;
-    animation:twinkle 6s ease-in-out infinite alternate;
-  }
-  @keyframes twinkle{from{opacity:.35}to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){.stars::after{animation:none}}
-
-  .wrap{position:relative;z-index:1;max-width:46rem;margin:0 auto;padding:4rem 1.25rem 3rem}
-
-  .dev{
-    text-align:center;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--text-3);margin:0 0 3rem;
-  }
-
-  /* Hero */
-  .hero{text-align:center}
-  .orbit{
-    position:relative;width:132px;height:132px;margin:0 auto 1.75rem;
-    border-radius:50%;border:1px solid var(--stroke);
-  }
-  .orbit::before{
-    content:"";position:absolute;inset:22px;border-radius:50%;
-    border:1px dashed rgba(255,255,255,.14);
-  }
-  .core{
-    position:absolute;inset:46px;border-radius:50%;
-    background:radial-gradient(circle at 35% 35%, #fff 0%, var(--starlight) 35%, #c98a1c 100%);
-    box-shadow:0 0 28px rgba(242,193,78,.55);
-  }
-  .body{
-    position:absolute;top:50%;left:50%;width:12px;height:12px;margin:-6px 0 0 -6px;
-    border-radius:50%;
-  }
-  .body.a{background:var(--aurora);box-shadow:0 0 12px var(--aurora);animation:spin 9s linear infinite}
-  .body.b{background:var(--nebula);box-shadow:0 0 12px var(--nebula);animation:spin-rev 9s linear infinite}
-  @keyframes spin{from{transform:rotate(0) translateX(66px)}to{transform:rotate(360deg) translateX(66px)}}
-  @keyframes spin-rev{from{transform:rotate(180deg) translateX(66px)}to{transform:rotate(-180deg) translateX(66px)}}
-  @media (prefers-reduced-motion:reduce){
-    .body.a,.body.b{animation:none}
-    .body.a{transform:translateX(66px)}
-    .body.b{transform:rotate(180deg) translateX(66px)}
-  }
-
-  h1{
-    font-size:clamp(2.1rem,7vw,3rem);line-height:1.1;margin:0 0 .75rem;
-    background:linear-gradient(100deg,var(--nebula),var(--aurora));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .tag{font-size:1.15rem;color:var(--text-2);margin:0 auto 2rem;max-width:30rem}
-
-  .cta{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center}
-  .btn{
-    display:inline-flex;align-items:center;gap:.5rem;
-    padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;
-    transition:transform .15s ease, background .15s ease;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(100deg,var(--nebula),#5a8bff);color:#fff;box-shadow:0 8px 24px rgba(123,92,255,.35)}
-  .btn.ghost{border:1px solid var(--stroke);color:var(--text);background:var(--card)}
-  .btn.ghost:hover{background:rgba(255,255,255,.1)}
-  .btn svg{width:18px;height:18px;fill:currentColor}
-
-  /* Features */
-  .features{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.85rem;
-    margin:4rem 0 0;
-  }
-  .card{
-    background:var(--card);border:1px solid var(--stroke);border-radius:16px;
-    padding:1.25rem;
-  }
-  .glyph{font-size:1.4rem;color:var(--starlight);margin-bottom:.4rem;line-height:1}
-  .card h3{font-size:1rem;margin:0 0 .35rem}
-  .card p{margin:0;color:var(--text-2);font-size:.95rem}
-
-  .fine{
-    text-align:center;color:var(--text-3);font-size:.875rem;margin:2.5rem auto 0;max-width:32rem;
-  }
-
-  footer{
-    margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--stroke);
-    text-align:center;font-size:.875rem;color:var(--text-3);
-  }
-  footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;justify-content:center;margin-bottom:.6rem}
-  footer a{color:var(--text-2);text-decoration:none}
-  footer a:hover{color:var(--text)}
-  a:focus-visible{outline:2px solid var(--aurora);outline-offset:3px}
-</style>
+<title>Edward Sotelo Jr. | Senior Software Engineer, Houston</title>
+<meta name="description" content="Edward Sotelo Jr. is a senior software engineer in Houston who builds industrial automation software, from edge controllers to AWS, and iPhone apps.">
+<meta name="theme-color" content="#cfdcf5">
+<link rel="canonical" href="https://edwardsotelojr.github.io/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://edwardsotelojr.github.io/">
+<meta property="og:title" content="Edward Sotelo Jr., Senior Software Engineer">
+<meta property="og:description" content="Industrial automation software by day, iPhone apps on my own time.">
+<meta property="og:image" content="https://edwardsotelojr.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="stars" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-
-  <p class="dev">Edward Sotelo Jr</p>
-
-  <section class="hero">
-    <div class="orbit" aria-hidden="true">
-      <div class="core"></div>
-      <div class="body a"></div>
-      <div class="body b"></div>
-    </div>
-
-    <h1>Match Made In Heaven</h1>
-    <p class="tag">Two birth charts, one score. See how two people line up across ten
-    planets and the Chinese zodiac.</p>
-
-    <div class="cta">
-      <a class="btn primary" href="https://apps.apple.com/app/id1476080558">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.59 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.73 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.32-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.56-1.22z"/></svg>
-        Download on the App Store
-      </a>
-      <a class="btn ghost" href="https://edwardsotelojr.github.io/matchmadeinheaven-support/">Support</a>
-    </div>
-  </section>
-
-  <section class="features" aria-label="Features">
-    <div class="card">
-      <div class="glyph" aria-hidden="true">☉ ☽ ♀</div>
-      <h3>Ten planets, scored</h3>
-      <p>Every planet gets its own verdict and a short interpretation of what the pairing means.</p>
-    </div>
-    <div class="card">
-      <div class="glyph" aria-hidden="true">✶</div>
-      <h3>Chinese zodiac too</h3>
-      <p>Each person's animal year is paired and rated on the same scale as the planets.</p>
-    </div>
-    <div class="card">
-      <div class="glyph" aria-hidden="true">✦</div>
-      <h3>Computed on your device</h3>
-      <p>No account and no sign-in. Charts are drawn from data built into the app.</p>
-    </div>
-  </section>
-
-  <p class="fine">Match Made In Heaven is for iPhone and iPad and is provided for
-  entertainment purposes only.</p>
-
-  <footer>
-    <nav>
-      <a href="https://edwardsotelojr.github.io/matchmadeinheaven-support/">Support</a>
-      <a href="https://edwardsotelojr.github.io/matchmadeinheaven-support/privacy.html">Privacy Policy</a>
-      <a href="mailto:edwardsotelojr@gmail.com">Contact</a>
+<div class="top">
+  <header class="wrap bar">
+    <a class="name" href="#main">Edward Sotelo Jr.</a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <p>© 2026 Edward Sotelo Jr.</p>
-  </footer>
+  </header>
 
+  <section class="wrap hero" id="main">
+    <div class="hero-text">
+      <h1>I build software for industrial machines, and apps for iPhone.</h1>
+      <p class="lead">I’m a senior software engineer at <span class="nowrap">IO-TEQ</span> in the Houston area. I work on
+      everything from edge controller firmware to the AWS backend behind it. On my own time I
+      design and ship iOS apps.</p>
+      <p class="actions">
+        <a class="btn solid" href="mailto:edwardsotelojr@gmail.com">Email me</a>
+      </p>
+    </div>
+    <img class="avatar" src="assets/avatar.svg" width="1024" height="1024" alt="Cartoon portrait of Edward, with glasses and a navy shirt">
+  </section>
 </div>
+
+<main class="wrap">
+
+  <section id="apps">
+    <h2>On the App Store</h2>
+
+    <article class="app match">
+      <div class="app-text">
+        <img class="icon" src="assets/match-icon.webp" width="160" height="160" alt="">
+        <h3>Match Made in Heaven</h3>
+        <p>Compares two people’s birth charts planet by planet and scores how well they pair,
+        with a Chinese zodiac match alongside. Every chart is computed on the device, with no
+        account needed.</p>
+        <p>My first iOS app. I wrote it in Swift in the summer of 2019 while in college, then
+        rebuilt it in 2026.</p>
+        <p class="actions">
+          <a class="btn solid" href="https://apps.apple.com/us/app/match-made-in-heaven/id1476080558">Get it on the App Store</a>
+        </p>
+        <p class="small"><a href="https://edwardsotelojr.github.io/matchmadeinheaven-support/">Support</a>
+        <a href="https://edwardsotelojr.github.io/matchmadeinheaven-support/privacy.html">Privacy policy</a></p>
+        <p class="small">For iPhone and iPad. For entertainment purposes only.</p>
+      </div>
+      <div class="shots">
+        <img src="assets/match-home.webp" width="640" height="1391" alt="Match Made in Heaven home screen with a Begin a Reading button">
+        <img src="assets/match-score.webp" width="640" height="1391" alt="Result screen showing a 94.26% compatibility score">
+        <img src="assets/match-planets.webp" width="640" height="1391" alt="Planet by planet breakdown of two charts">
+      </div>
+    </article>
+
+    <article class="app fight">
+      <div class="app-text">
+        <img class="icon" src="assets/fight-icon.webp" width="160" height="160" alt="">
+        <h3>Fight Scorecard</h3>
+        <p>Score boxing and MMA fights round by round, the way you saw them, then compare your
+        card with the judges’.</p>
+        <p>One-tap ten-point-must scoring, live running totals, and a library of past cards saved
+        on the device. Released in November 2026.</p>
+        <p class="actions">
+          <a class="btn solid" href="https://apps.apple.com/us/app/fight-scorecard/id6823790245">Get it on the App Store</a>
+        </p>
+        <p class="small"><a href="https://edwardsotelojr.github.io/fightscorecard-site/">Support</a>
+        <a href="https://edwardsotelojr.github.io/fightscorecard-site/privacy.html">Privacy policy</a></p>
+      </div>
+      <div class="shots">
+        <img loading="lazy" src="assets/fight-card.webp" width="640" height="1391" alt="Scorecard for a 12-round fight with one fighter ahead 77 to 74">
+        <img loading="lazy" src="assets/fight-round.webp" width="640" height="1391" alt="Round scoring screen with quick score buttons">
+        <img loading="lazy" src="assets/fight-library.webp" width="640" height="1391" alt="List of saved scorecards">
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Senior Software Engineer</h3>
+        <p>IO-TEQ, LLC<br>Spring, TX<br>July 2022 to present</p>
+      </div>
+      <div class="job-body">
+        <p class="lead">Industrial automation software: edge controllers, operator screens (HMIs) and
+        cloud monitoring for industrial equipment.</p>
+        <dl>
+          <dt>Edge controller</dt>
+          <dd>Started and led the modernization of its firmware and web frontend, refactoring the
+          firmware in Python and rebuilding the UI in Angular.</dd>
+          <dt>Cloud backend</dt>
+          <dd>Own the AWS serverless backend for an asset-tracking platform: data streaming, logging
+          and authentication across Kinesis, Lambda, AppSync, API Gateway, DynamoDB, Timestream
+          and S3.</dd>
+          <dt>AI and machine learning</dt>
+          <dd>Led AI integration for an industrial control system using local LLMs (Ollama), and built
+          a separate system for anomaly detection and forecasting on device telemetry.</dd>
+          <dt>Full-stack apps</dt>
+          <dd>Delivered web platforms in NestJS and PostgreSQL, Windows and macOS desktop apps in C#,
+          and real-time dashboards over WebSockets and MQTT.</dd>
+          <dt>Customer sites</dt>
+          <dd>Worked with five industrial customers to configure their controllers and solve the
+          network issues keeping sites offline.</dd>
+          <dt>Internal tools</dt>
+          <dd>Built tools for project tracking, bills of materials, R&amp;D knowledge and workflow
+          automation, now used by all seven engineers.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Apple Watch Developer</h3>
+        <p>Markus AI LLC, contract<br>Houston, TX<br>September 2021 to March 2022</p>
+      </div>
+      <div class="job-body">
+        <p>Built a watchOS app in Swift for a startup that needed wearable data. It records
+        synchronized audio and heart rate through HealthKit and uploads both to the client’s
+        server.</p>
+      </div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Education</h3>
+      </div>
+      <div class="job-body">
+        <p>B.S. in Computer Engineering, University of Houston, December 2021</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2>Side projects</h2>
+
+    <div class="features">
+      <article>
+        <div class="frame pm"><img loading="lazy" src="assets/project-manager.webp" width="1000" height="1333" alt="Project Manager dashboard on iPad with projects, tasks and risks"></div>
+        <h3>Project Manager</h3>
+        <p>Runs all my other projects: tasks, engineering stages, risks, business planning and docs
+        in one place. SwiftUI for iPad and iPhone, 2026.</p>
+      </article>
+      <article>
+        <div class="frame bounce"><img loading="lazy" src="assets/bounce-house.webp" width="640" height="1031" alt="Lindale Park booking form with name, phone, email and address fields"></div>
+        <h3>Lindale Park Bounce House Rental</h3>
+        <p>A booking site for customers and an iPhone app that shows the crew their bookings calendar. Web and iOS, 2026. <a href="https://lindalebouncinghouse.netlify.app" target="_blank" rel="noopener" aria-label="Visit the site (opens in a new tab)">Visit the site</a></p>
+      </article>
+      <article>
+        <div class="frame home fit"><img loading="lazy" src="assets/sotelo-home.webp" width="716" height="828" alt="Cutaway 3D house with furnished rooms and two characters inside"></div>
+        <h3>Sotelo Home</h3>
+        <p>A mobile game set in a 3D model of a family house, where each family member is a character you can play. Unity and C#, 2026.</p>
+      </article>
+      <article>
+        <div class="frame codex"><img loading="lazy" src="assets/codex.webp" width="640" height="1291" alt="Codex showing a two-column dictionary page"></div>
+        <h3>Codex</h3>
+        <p>An English dictionary that looks and turns like a printed one, with spoken
+        pronunciations. SwiftUI for iPhone, 2026.</p>
+      </article>
+      <article>
+        <div class="frame say"><img loading="lazy" src="assets/say-it-right.webp" width="640" height="1299" alt="Say It Right splitting the word elefante into colored syllables"></div>
+        <h3>Say It Right</h3>
+        <p>Pronunciation practice in English and Spanish. Tap any letter, syllable or word to hear
+        it. SwiftUI for iPhone, 2026.</p>
+      </article>
+      <article>
+        <div class="frame trips"><img loading="lazy" src="assets/vacation-planner.webp" width="640" height="989" alt="Vacation Planner list of unplanned trips, with budgets hidden"></div>
+        <h3>Vacation Planner</h3>
+        <p>A shared trip planner for two, covering itineraries, budgets and when to book. SwiftUI for iPhone, 2026.</p>
+      </article>
+      <article>
+        <div class="frame juice wide"><img loading="lazy" src="assets/juice-houston.webp" width="1300" height="769" alt="Juice Houston menu of fruits and vegetables priced per ounce"></div>
+        <h3>Juice Houston</h3>
+        <p>A business I started and ran in college. Customers designed their own juices for early-morning delivery. Now closed. React, 2021 to 2022.</p>
+      </article>
+      <article>
+        <div class="frame hydro fit"><img loading="lazy" src="assets/hydroponics.webp" width="700" height="810" alt="Diamond-shaped PVC grow tower wrapped in LED strips"></div>
+        <h3>Indoor Hydroponic System</h3>
+        <p>An automated grow tower I designed and built from PVC pipe and LED strips. Hardware, 2021.</p>
+      </article>
+      <article>
+        <div class="frame garden fit"><img loading="lazy" src="assets/effective-gardening.svg" width="304" height="352" alt="Illustration of a potted plant and water drops"></div>
+        <h3>Effective Gardening</h3>
+        <p>A desktop app that works out the least water each plant needs to grow fastest. C#, 2020.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Languages</dt><dd>TypeScript, JavaScript, Python, C#, C, Swift, SQL</dd>
+      <dt>Frontend</dt><dd>Angular, React, HTML, CSS, SwiftUI, UIKit, Android</dd>
+      <dt>Backend and data</dt><dd>Node.js, NestJS, FastAPI, GraphQL, REST, WebSockets, PostgreSQL, DynamoDB</dd>
+      <dt>Cloud and DevOps</dt><dd>AWS (Lambda, Kinesis, AppSync, API Gateway, DynamoDB, Timestream, S3), Linux, Docker, GitHub Actions</dd>
+      <dt>Embedded and industrial</dt><dd>Embedded C firmware, HMI development, edge computing, IoT, industrial protocols, MQTT</dd>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="mail"><a href="mailto:edwardsotelojr@gmail.com">edwardsotelojr@gmail.com</a></p>
+    <p class="links">
+      <a href="https://www.linkedin.com/in/edwardsotelojr">LinkedIn</a>
+      <a href="https://github.com/edwardsotelojr">GitHub</a>
+    </p>
+    <p class="copy">© 2026 Edward Sotelo Jr.</p>
+  </div>
+</footer>
 </body>
 </html>
